@@ -24,6 +24,9 @@
     "@vercel/nft": {
       "glob": "^14.0.3"
     },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.0.0"
+    },
     "@vercel/analytics": {
       "@sveltejs/kit": "$@sveltejs/kit"
     },
