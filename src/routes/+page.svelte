@@ -40,7 +40,7 @@
 		description: SEO_DESC,
 		applicationCategory: 'UtilitiesApplication',
 		operatingSystem: 'Web',
-		dateModified: '2026-06-25',
+		dateModified: '2026-12-01',
 		author: {
 			'@type': 'Person',
 			name: 'Lukasz Jagiello',
@@ -716,14 +716,16 @@ Refill dates: ${summary.refillDates}`;
 				<summary>🌧️ Playa weather history &amp; closure sources</summary>
 				<div class="srcs hint" style="margin-top:8px;line-height:1.8">
 					Rain falls in the event window roughly <b>1 in 3 years</b> (usually ≤0.25 in); driving was
-					meaningfully impacted in <b>5 of the last 14 events</b> (2014, 2015, 2023, 2024, 2025) — but
-					only <b>2023</b> was a true multi-day lockdown (~0.5–0.8 in over ~24 h, ~2.5–3 days no driving).
+					meaningfully impacted in <b>6 of the last 15 events</b> (2014, 2015, 2023, 2024, 2025, 2026) — but
+					only <b>2023</b> was a true multi-day lockdown (~0.5–0.8 in over ~24 h, ~2.5–3 days no driving);
+					2026’s overnight rain closed the gate for most of Fri Sep 4, with drivers asked to stay put until it reopened that evening.
 					September averages just ~0.2–0.3 in. Track it yourself:<br />
 					· <a href="https://xmacis.rcc-acis.org/" target="_blank" rel="noopener">xmACIS2 / RCC-ACIS</a> — official NOAA station data (Gerlach COOP USC00263090 through 2018; Reno KRNO USW00023185)<br />
 					· <a href="https://www.gerlachweather.com/" target="_blank" rel="noopener">gerlachweather.com</a> — nearest year-round station to Black Rock City<br />
 					· <a href="https://airport.burningman.org/weather/" target="_blank" rel="noopener">BRC Airport (88NV) weather</a> — on-playa tower station, webcam &amp; brcweather.com forecast<br />
 					· <a href="https://eplanning.blm.gov/public_projects/nepa/93518/168663/205281/Public_Health_and_Safety_at_the_Burning_Man_Event.pdf" target="_blank" rel="noopener">BLM</a> — ~0.25 in makes the playa undrivable (halts truck service)<br />
-					· <a href="https://www.cnn.com/2023/09/04/us/burning-man-storms-shelter-monday/index.html" target="_blank" rel="noopener">CNN</a> — 2023 driving ban lifted Mon Sep 4 (~2.5–3 days)
+					· <a href="https://www.cnn.com/2023/09/04/us/burning-man-storms-shelter-monday/index.html" target="_blank" rel="noopener">CNN</a> — 2023 driving ban lifted Mon Sep 4 (~2.5–3 days)<br />
+					· <a href="https://www.rgj.com/story/life/arts/burning-man/2026/09/04/burning-man-entry-gate-closed-friday-morning-by-rain/91607803007/" target="_blank" rel="noopener">RGJ</a> — 2026 gate closed most of Fri Sep 4 for mud, reopened that evening
 				</div>
 			</details>
 		</div>

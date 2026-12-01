@@ -6,8 +6,10 @@ export const SITE_URL = 'https://poomath.com';
 export const SITE_NAME = 'Poo Math';
 export const OG_IMAGE = `${SITE_URL}/og.png`;
 // Freshness signal — bump when the planner is reviewed for a new year.
-export const UPDATED_ISO = '2026-06-25';
-export const UPDATED_LABEL = 'Burning Man 2026';
+export const UPDATED_ISO = '2026-12-01';
+export const UPDATED_LABEL = 'Burning Man 2027';
+// First publication of the guides — stays fixed across yearly reviews.
+export const PUBLISHED_ISO = '2026-06-25';
 
 /** Wrap a JSON-LD object as a ready-to-inject <script> string (for {@html}). */
 export const ldScript = (obj: unknown): string =>
