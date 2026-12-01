@@ -88,20 +88,20 @@ export const PRESETS: Record<string, Preset> = {
 };
 export const DEFAULT_PRESET = 'tt_mid';
 
-/* Generic defaults — Burning Man 2026 event week (Aug 30 – Sep 7). */
-export const DEFAULT_GATES_ISO = '2026-08-30';
-export const DEFAULT_CLOSE_ISO = '2026-09-07';
+/* Generic defaults — Burning Man 2027 event week (Aug 29 – Sep 6). */
+export const DEFAULT_GATES_ISO = '2027-08-29';
+export const DEFAULT_CLOSE_ISO = '2027-09-06';
 
 export const DEFAULT_PEOPLE: Person[] = [
-	{ id: 'person-1', name: 'Person 1', gender: 'W', arr: '2026-08-30', dep: '2026-09-07', use: 1 },
-	{ id: 'person-2', name: 'Person 2', gender: 'M', arr: '2026-08-30', dep: '2026-09-07', use: 1 }
+	{ id: 'person-1', name: 'Person 1', gender: 'W', arr: '2027-08-29', dep: '2027-09-06', use: 1 },
+	{ id: 'person-2', name: 'Person 2', gender: 'M', arr: '2027-08-29', dep: '2027-09-06', use: 1 }
 ];
 
 export const DEFAULT_EVTS: KeyEvent[] = [
-	{ id: 'evt-gates', date: '2026-08-30', label: 'Gates open', imp: false },
-	{ id: 'evt-man', date: '2026-09-05', label: '🔥 Man Burn', imp: true },
-	{ id: 'evt-temple', date: '2026-09-06', label: '🛕 Temple Burn', imp: false },
-	{ id: 'evt-exodus', date: '2026-09-07', label: 'Exodus', imp: false }
+	{ id: 'evt-gates', date: '2027-08-29', label: 'Gates open', imp: false },
+	{ id: 'evt-man', date: '2027-09-04', label: '🔥 Man Burn', imp: true },
+	{ id: 'evt-temple', date: '2027-09-05', label: '🛕 Temple Burn', imp: false },
+	{ id: 'evt-exodus', date: '2027-09-06', label: 'Exodus', imp: false }
 ];
 
 /* ---------- simulation ---------- */

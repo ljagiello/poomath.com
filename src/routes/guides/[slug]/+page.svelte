@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SITE_URL, SITE_NAME, OG_IMAGE, UPDATED_ISO, ldScript, guideBySlug } from '#lib/seo.js';
+	import { SITE_URL, SITE_NAME, OG_IMAGE, PUBLISHED_ISO, UPDATED_ISO, ldScript, guideBySlug } from '#lib/seo.js';
 	import type { Guide } from '#lib/seo.js';
 	import type { PageData } from './$types';
 
@@ -18,7 +18,7 @@
 				'@type': 'Article',
 				headline: g.h1,
 				description: g.description,
-				datePublished: UPDATED_ISO,
+				datePublished: PUBLISHED_ISO,
 				dateModified: UPDATED_ISO,
 				mainEntityOfPage: url,
 				author: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
