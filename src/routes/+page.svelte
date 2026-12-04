@@ -165,6 +165,22 @@
 
 	const mc = $derived(sim ? monteCarlo(sim, mcVar, 1000, mcSafe) : null);
 	const mcHistMax = $derived(mc ? Math.max(1, ...Object.values(mc.hist)) : 1);
+	// One bar per pump-out count, keyed by the count. Bars keyed by position,
+	// with the count worked out inside the loop, kept the first rig's labels
+	// after a ?rv= link switched rigs.
+	const mcBars = $derived.by(() => {
+		if (!mc) return [];
+		return Array.from({ length: mc.maxK - mc.minK + 1 }, (_, i) => {
+			const n = mc.minK + i;
+			const f = mc.hist[n] ?? 0;
+			return {
+				n,
+				pct: Math.round((f / mc.trials) * 100),
+				h: Math.max(2, Math.round((f / mcHistMax) * 46)),
+				mode: n === mc.mode
+			};
+		});
+	});
 	const wr = $derived.by(() => {
 		if (!sim) return null;
 		const w = WEATHER[mcWeather];
@@ -684,18 +700,14 @@ Refill dates: ${summary.refillDates}`;
 					Pump-out count across <b>1000</b> random scenarios (each varies daily showers &amp; dishes):
 				</div>
 				<div style="display:flex;align-items:flex-end;gap:6px;height:74px;margin-top:6px">
-					{#each Array(mc.maxK - mc.minK + 1) as _, k (k)}
-						{const n = mc.minK + k}
-						{const f = mc.hist[n] ?? 0}
+					{#each mcBars as b (b.n)}
 						<div class="mch">
-							<span class="bv">{Math.round((f / mc.trials) * 100)}%</span>
+							<span class="bv">{b.pct}%</span>
 							<div
 								class="bar"
-								style="height:{Math.max(2, Math.round((f / mcHistMax) * 46))}px{n === mc.mode
-									? ';background:linear-gradient(180deg,#5fe6ff,#3fb6e0)'
-									: ''}"
+								style="height:{b.h}px{b.mode ? ';background:linear-gradient(180deg,#5fe6ff,#3fb6e0)' : ''}"
 							></div>
-							<span class="bl">{n}</span>
+							<span class="bl">{b.n}</span>
 						</div>
 					{/each}
 				</div>
