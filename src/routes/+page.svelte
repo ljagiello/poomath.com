@@ -2,6 +2,7 @@
 	import {
 		PRESETS,
 		DEFAULT_PRESET,
+		DEFAULT_USE,
 		DEFAULT_PEOPLE,
 		DEFAULT_EVTS,
 		DEFAULT_GATES_ISO,
@@ -22,6 +23,7 @@
 	} from '#lib/model.js';
 	import { monteCarlo, weatherRisk, WEATHER } from '#lib/montecarlo.js';
 	import { POO_FACTS } from '#lib/facts.js';
+	import { rigGroups } from '#lib/rigs.js';
 	import TankChart from '#lib/components/TankChart.svelte';
 
 	/* ---------- SEO ---------- */
@@ -92,6 +94,9 @@
 		}))
 	})}<\/script>`;
 
+	// Links to every /rv page, below the FAQ.
+	const RIG_GROUPS = rigGroups();
+
 	/* ---------- rig ---------- */
 	let preset = $state(DEFAULT_PRESET);
 	let model = $state(PRESETS[DEFAULT_PRESET].label);
@@ -113,17 +118,17 @@
 	let events = $state<KeyEvent[]>(DEFAULT_EVTS.map((e) => ({ ...e })));
 
 	/* ---------- water use ---------- */
-	let flow = $state(1.6);
-	let showW = $state(3);
-	let showM = $state(2.5);
-	let hand = $state(0.5);
-	let dish = $state(1);
-	let n1 = $state(0.15);
-	let n2 = $state(0.8);
-	let offload = $state(0);
-	let pumpPct = $state(95);
-	let refillLow = $state(10);
-	let voucher = $state(75);
+	let flow = $state(DEFAULT_USE.flow);
+	let showW = $state(DEFAULT_USE.showW);
+	let showM = $state(DEFAULT_USE.showM);
+	let hand = $state(DEFAULT_USE.hand);
+	let dish = $state(DEFAULT_USE.dish);
+	let n1 = $state(DEFAULT_USE.n1);
+	let n2 = $state(DEFAULT_USE.n2);
+	let offload = $state(DEFAULT_USE.offload);
+	let pumpPct = $state(DEFAULT_USE.pumpPct);
+	let refillLow = $state(DEFAULT_USE.refillLow);
+	let voucher = $state(DEFAULT_USE.voucher);
 
 	/* ---------- monte carlo ---------- */
 	let mcVar = $state(0.45);
@@ -322,17 +327,7 @@ Refill dates: ${summary.refillDates}`;
 		closeISO = DEFAULT_CLOSE_ISO;
 		includeBuild = true;
 		includeStrike = true;
-		flow = 1.6;
-		showW = 3;
-		showM = 2.5;
-		hand = 0.5;
-		dish = 1;
-		n1 = 0.15;
-		n2 = 0.8;
-		offload = 0;
-		pumpPct = 95;
-		refillLow = 10;
-		voucher = 75;
+		({ flow, showW, showM, hand, dish, n1, n2, offload, pumpPct, refillLow, voucher } = DEFAULT_USE);
 		mcVar = 0.45;
 		mcSafe = 0.15;
 		mcWeather = 'typical';
@@ -859,5 +854,16 @@ Refill dates: ${summary.refillDates}`;
 			<p>{item.a}</p>
 		</details>
 	{/each}
+</section>
+
+<section class="faq rig-index">
+	<h2>🚐 Tank sizes by rig</h2>
+	{#each RIG_GROUPS as g (g.kind)}
+		<p>
+			<b>{g.label}:</b>
+			{#each g.rows as { r }, i (r.slug)}{i > 0 ? ' · ' : ''}<a href="/rv/{r.slug}">{r.name}</a>{/each}
+		</p>
+	{/each}
+	<p><a href="/rv">Compare every rig’s pump-outs and refills →</a></p>
 </section>
 </main>

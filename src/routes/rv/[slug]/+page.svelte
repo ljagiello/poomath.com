@@ -1,29 +1,18 @@
 <script lang="ts">
 	import { SITE_URL, SITE_NAME, OG_IMAGE, ldScript, RV_PAGES } from '#lib/seo.js';
+	import { KIND_LABEL, WEEK_LABEL, daysShort, rigDescription, rigSummary } from '#lib/rigs.js';
+	import RigTable from '#lib/components/RigTable.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 	const p = $derived(data.page);
+	const two = $derived(data.crew[1]);
 
 	const url = $derived(`${SITE_URL}/rv/${p.slug}`);
 	const title = $derived(`${p.name} — RV water & tank capacity for Burning Man`);
-	const desc = $derived(
-		p.black > 0
-			? `The ${p.name} holds ${p.fresh} gal fresh, ${p.gray} gal gray, and ${p.black} gal black. See how many pump-outs and water refills it needs for Burning Man and plan your trip.`
-			: `The ${p.name} holds ${p.fresh} gal fresh and ${p.gray} gal gray, with no black tank. See how much water it needs for Burning Man and plan your trip.`
-	);
-	const tankPhrase = $derived(
-		p.black > 0
-			? `a ${p.black}-gallon black tank`
-			: 'no black tank (you’ll rely on the playa porta-potties)'
-	);
-	const para1 = $derived(
-		`With a ${p.gray}-gallon gray tank and ${tankPhrase}, the ${p.name} is set up for self-contained camping. Gray almost always fills first at Burning Man because showers and sinks generate the most water, so a crew of two or three can expect a pump-out roughly every ${p.grayDays}–${p.grayDays + 1} days.`
-	);
-	const para2 = $derived(
-		`Its ${p.fresh}-gallon fresh tank covers about ${p.freshDays}–${p.freshDays + 1} days for that crew before you’ll want a water delivery or refill, since fresh use tracks gray plus black output. These are rough averages — plug the ${p.name} into the planner for exact pump-out and refill dates based on your dates, crew, and shower habits.`
-	);
-	const related = $derived(RV_PAGES.filter((r) => r.slug !== p.slug).slice(0, 6));
+	const desc = $derived(rigDescription(p, two));
+	const summary = $derived(rigSummary(p, two, data.crew[3]));
+	const anyFloor = $derived(data.crew.some((s) => s.refillFloor));
 	const ld = $derived(
 		ldScript({
 			'@context': 'https://schema.org',
@@ -60,6 +49,7 @@
 
 	<table class="specs">
 		<tbody>
+			<tr><th scope="row">Type</th><td>{KIND_LABEL[p.kind]}</td></tr>
 			<tr><th scope="row">Fresh water</th><td>{p.fresh} gal</td></tr>
 			<tr
 				><th scope="row">Gray tank</th><td
@@ -71,15 +61,51 @@
 		</tbody>
 	</table>
 
-	<p>{para1}</p>
-	<p>{para2}</p>
+	{#each summary as para, i (i)}
+		<p>{para}</p>
+	{/each}
 
 	<a class="cta" href="/?rv={p.key}">Plan the {p.name} in the calculator →</a>
 
-	<h2>Other rigs</h2>
-	<ul class="seo-list">
-		{#each related as r (r.slug)}
-			<li><a href="/rv/{r.slug}">{r.name}</a></li>
-		{/each}
-	</ul>
+	<h2>Pump-outs and refills by crew size</h2>
+	<div class="table-scroll">
+		<table class="specs specs-wide">
+			<thead>
+				<tr>
+					<th scope="col">Crew</th>
+					<th scope="col">Gray full</th>
+					<th scope="col">Black full</th>
+					<th scope="col">Fresh lasts</th>
+					<th scope="col">Pump-outs</th>
+					<th scope="col">Refills</th>
+				</tr>
+			</thead>
+			<tbody>
+				{#each data.crew as s (s.crew)}
+					<tr>
+						<td>{s.crew === 1 ? '1 person' : `${s.crew} people`}</td>
+						<td>{daysShort(s.grayDays, s.nights)}</td>
+						<td>{daysShort(s.blackDays, s.nights)}</td>
+						<td>{daysShort(s.freshDays, s.nights)}</td>
+						<td>{s.pumpOuts}</td>
+						<td>{s.refills}{s.refillFloor ? '+' : ''}</td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	</div>
+	<p class="seo-note">
+		Event week ({WEEK_LABEL}) at the planner’s default water use{p.black > 0
+			? ''
+			: ', with every toilet trip going to the porta-potties'}.{anyFloor
+			? ' A “+” marks a minimum: the fresh tank empties faster than one refill a day.'
+			: ''}
+		<a href="/rv#how">How these numbers are worked out →</a>
+	</p>
+
+	<h2>How it compares</h2>
+	<RigTable rows={data.similar} current={p.slug} />
+	<p class="seo-note">
+		The closest rigs by total capacity, for two people. <a href="/rv">All {RV_PAGES.length} rigs →</a>
+	</p>
 </article>

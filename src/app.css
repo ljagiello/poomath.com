@@ -1003,6 +1003,42 @@ table.specs.specs-wide td a {
 	color: var(--fresh);
 	text-decoration: none;
 }
+table.specs.specs-wide tr.current td {
+	background: var(--card);
+}
+.table-scroll {
+	overflow-x: auto;
+	margin: 6px 0 18px;
+}
+.table-scroll table.specs {
+	margin: 0;
+	white-space: nowrap;
+}
+.seo-page h3 {
+	font: 700 16px/1.2 'Space Grotesk', sans-serif;
+	color: var(--ink);
+	margin: 20px 0 4px;
+}
+.seo-page p.seo-note {
+	font-size: 14px;
+	line-height: 1.6;
+}
+.seo-page .seo-note a {
+	color: var(--fresh);
+	text-decoration: none;
+}
+.rig-index p {
+	margin: 0 0 10px;
+	color: var(--ink2);
+	font: 400 15px/1.7 'Space Grotesk', sans-serif;
+}
+.rig-index b {
+	color: var(--ink);
+}
+.rig-index a {
+	color: var(--fresh);
+	text-decoration: none;
+}
 .cta {
 	display: inline-block;
 	margin: 6px 0 8px;
