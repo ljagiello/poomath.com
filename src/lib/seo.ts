@@ -1,6 +1,6 @@
 // Shared SEO constants + programmatic-page data (RV model specs + guides).
 // Used by the home page, the /rv and /guides routes, and the dynamic sitemap.
-import { PRESETS } from '#lib/model.js';
+import { PRESETS, type RigKind } from '#lib/model.js';
 
 export const SITE_URL = 'https://poomath.com';
 export const SITE_NAME = 'Poo Math';
@@ -10,6 +10,9 @@ export const UPDATED_ISO = '2026-12-01';
 export const UPDATED_LABEL = 'Burning Man 2027';
 // First publication of the guides — stays fixed across yearly reviews.
 export const PUBLISHED_ISO = '2026-06-25';
+// Last real change to the rig pages, the rig table on /rv and the tank-sizes
+// guide (sitemap lastmod). Bump it when their content changes.
+export const RIGS_UPDATED_ISO = '2026-12-03';
 
 /** Wrap a JSON-LD object as a ready-to-inject <script> string (for {@html}). */
 export const ldScript = (obj: unknown): string =>
@@ -25,28 +28,26 @@ export interface RvPage {
 	grayTanks: number;
 	blackTanks: number;
 	amp: string;
-	grayDays: number; // rough pump-out cadence for a 2-3 person crew
-	freshDays: number; // rough fresh-tank duration for that crew
+	kind: RigKind;
 }
-
-// ~14 gal gray and ~17.5 gal fresh per day for a typical 2-3 person crew.
-const cadence = (gal: number, perDay: number) => Math.max(1, Math.round((gal * 0.95) / perDay));
 
 export const RV_PAGES: RvPage[] = Object.entries(PRESETS)
 	.filter(([key, p]) => key !== 'custom' && p.f != null)
-	.map(([key, p]) => ({
-		key,
-		slug: key.replaceAll('_', '-'),
-		name: p.label,
-		fresh: p.f ?? 0,
-		gray: p.g ?? 0,
-		black: p.b ?? 0,
-		grayTanks: p.gt ?? 1,
-		blackTanks: p.bt ?? 0,
-		amp: p.a ?? '30',
-		grayDays: cadence(p.g ?? 0, 14),
-		freshDays: cadence(p.f ?? 0, 17.5)
-	}));
+	.map(([key, p]) => {
+		if (!p.kind) throw new Error(`preset ${key} has no kind`);
+		return {
+			key,
+			slug: key.replaceAll('_', '-'),
+			name: p.label,
+			fresh: p.f ?? 0,
+			gray: p.g ?? 0,
+			black: p.b ?? 0,
+			grayTanks: p.gt ?? 1,
+			blackTanks: p.bt ?? 0,
+			amp: p.a ?? '30',
+			kind: p.kind
+		};
+	});
 
 export const rvBySlug = (slug: string): RvPage | undefined => RV_PAGES.find((r) => r.slug === slug);
 
@@ -57,6 +58,7 @@ export interface Guide {
 	description: string; // meta description
 	body: string[]; // paragraphs
 	related: string[]; // related guide slugs
+	rigTable?: boolean; // show every rig's tanks and pump-outs after the body
 }
 
 export const GUIDES: Guide[] = [
@@ -110,7 +112,8 @@ export const GUIDES: Guide[] = [
 			'Most rentals and mid-size rigs hold roughly 25 to 45 gallons of gray and black each, while fresh tanks range from about 20 gallons on a small camper to 90-plus on a large motorhome. Gray almost always fills first because showers and dishes generate the most water; black fills more slowly. When a tank is full you are done until it is pumped out, so the smallest relevant tank sets your service schedule.',
 			'Poo Math includes presets for common rental and trailer models — Cruise America, El Monte, Airstream, fifth wheels, and more — so you can start from real capacities instead of guessing. Pick your rig and it estimates pump-outs and water refills for your crew.'
 		],
-		related: ['how-often-pump-out-rv-tanks-burning-man', 'how-much-fresh-water-rv-burning-man']
+		related: ['how-often-pump-out-rv-tanks-burning-man', 'how-much-fresh-water-rv-burning-man'],
+		rigTable: true
 	},
 	{
 		slug: 'how-much-fresh-water-rv-burning-man',

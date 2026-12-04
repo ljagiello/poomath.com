@@ -1,6 +1,17 @@
 <script lang="ts">
-	import { SITE_URL, SITE_NAME, OG_IMAGE, PUBLISHED_ISO, UPDATED_ISO, ldScript, guideBySlug } from '#lib/seo.js';
+	import {
+		SITE_URL,
+		SITE_NAME,
+		OG_IMAGE,
+		PUBLISHED_ISO,
+		UPDATED_ISO,
+		RIGS_UPDATED_ISO,
+		ldScript,
+		guideBySlug
+	} from '#lib/seo.js';
 	import type { Guide } from '#lib/seo.js';
+	import { WEEK_LABEL, rigGroups } from '#lib/rigs.js';
+	import RigTable from '#lib/components/RigTable.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -19,7 +30,7 @@
 				headline: g.h1,
 				description: g.description,
 				datePublished: PUBLISHED_ISO,
-				dateModified: UPDATED_ISO,
+				dateModified: g.rigTable ? RIGS_UPDATED_ISO : UPDATED_ISO,
 				mainEntityOfPage: url,
 				author: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
 				publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` }
@@ -60,6 +71,18 @@
 	{#each g.body as para, i (i)}
 		<p>{para}</p>
 	{/each}
+
+	{#if g.rigTable}
+		<h2>Tank sizes for every rig in the planner</h2>
+		<p>
+			Capacities in US gallons, with what each rig needs for two people over event week
+			({WEEK_LABEL}) at the planner’s default water use. A “+” on refills means the count is a minimum.
+		</p>
+		{#each rigGroups() as group (group.kind)}
+			<h3>{group.label}</h3>
+			<RigTable rows={group.rows} />
+		{/each}
+	{/if}
 
 	<a class="cta" href="/">Plan your trip in the calculator →</a>
 

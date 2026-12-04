@@ -25,8 +25,12 @@ export interface KeyEvent {
 	imp: boolean; // ⭐ marquee event — drawn bold on the chart
 }
 
+/** Rig family, used to group and compare rigs on the /rv pages. */
+export type RigKind = 'class-c' | 'trailer' | 'fifth-wheel' | 'class-a' | 'van';
+
 export interface Preset {
 	label: string;
+	kind?: RigKind; // every preset except "custom" has one
 	f?: number; // fresh gal
 	g?: number; // gray gal
 	b?: number; // black gal
@@ -63,30 +67,45 @@ export const PH_DOT: Record<Phase, string> = { Build: '#d9a441', Event: '#ff6a2e
 
 /* ---- typical RV/trailer presets ---- */
 export const PRESETS: Record<string, Preset> = {
-	tt_mid: { label: 'Mid travel trailer (24–28 ft)', f: 45, g: 35, b: 35, gt: 1, bt: 1, a: '30' },
-	tt_small: { label: 'Small travel trailer (≤22 ft)', f: 30, g: 25, b: 25, gt: 1, bt: 1, a: '30' },
-	tt_large: { label: 'Large travel trailer (30 ft+)', f: 52, g: 40, b: 40, gt: 1, bt: 1, a: '30' },
+	tt_mid: { label: 'Mid travel trailer (24–28 ft)', kind: 'trailer', f: 45, g: 35, b: 35, gt: 1, bt: 1, a: '30' },
+	tt_small: { label: 'Small travel trailer (≤22 ft)', kind: 'trailer', f: 30, g: 25, b: 25, gt: 1, bt: 1, a: '30' },
+	tt_large: { label: 'Large travel trailer (30 ft+)', kind: 'trailer', f: 52, g: 40, b: 40, gt: 1, bt: 1, a: '30' },
 	// Cruise America (independent, employee-owned) — fleet codes; specs from their own spec pages.
-	cruise_america_compact: { label: 'Cruise America — Compact Plus (C21)', f: 21, g: 16, b: 17, gt: 1, bt: 1, a: '30' },
-	cruise_america_standard: { label: 'Cruise America — Standard (C25)', f: 40, g: 25, b: 25, gt: 1, bt: 1, a: '30' },
-	cruise_america_large: { label: 'Cruise America — Large (C30)', f: 40, g: 22, b: 25, gt: 1, bt: 1, a: '30' },
-	cruise_america_truck_camper: { label: 'Cruise America — Truck Camper (T17)', f: 22, g: 15, b: 16, gt: 1, bt: 1, a: '30' },
+	cruise_america_compact: { label: 'Cruise America — Compact Plus (C21)', kind: 'class-c', f: 21, g: 16, b: 17, gt: 1, bt: 1, a: '30' },
+	cruise_america_standard: { label: 'Cruise America — Standard (C25)', kind: 'class-c', f: 40, g: 25, b: 25, gt: 1, bt: 1, a: '30' },
+	cruise_america_large: { label: 'Cruise America — Large (C30)', kind: 'class-c', f: 40, g: 22, b: 25, gt: 1, bt: 1, a: '30' },
+	cruise_america_truck_camper: { label: 'Cruise America — Truck Camper (T17)', kind: 'van', f: 22, g: 15, b: 16, gt: 1, bt: 1, a: '30' },
 	// El Monte RV (thl-owned) — separate fleet, rents Class C through Class A.
-	elmonte_classc_small: { label: 'El Monte — Class C Small (C22)', f: 31, g: 31, b: 24, gt: 1, bt: 1, a: '30' },
-	elmonte_classc_large: { label: 'El Monte — Class C Large (C28)', f: 40, g: 31, b: 31, gt: 1, bt: 1, a: '30' },
-	elmonte_classc_family_sleeper: { label: 'El Monte — Class C Family Sleeper (FS31)', f: 31, g: 30, b: 39, gt: 1, bt: 1, a: '30' },
-	elmonte_classa: { label: 'El Monte — Class A Family Sleeper (AF33)', f: 50, g: 38, b: 38, gt: 1, bt: 1, a: '50' },
-	teardrop: { label: 'Teardrop / tiny trailer', f: 21, g: 20, b: 0, gt: 1, bt: 0, a: '30' },
-	popup: { label: 'Pop-up / tent camper', f: 20, g: 12, b: 0, gt: 1, bt: 0, a: '30' },
-	airstream: { label: 'Airstream (25–27 ft)', f: 54, g: 37, b: 39, gt: 1, bt: 1, a: '30' },
-	fifthwheel: { label: 'Fifth wheel', f: 66, g: 80, b: 45, gt: 2, bt: 1, a: '50' },
-	toyhauler: { label: 'Toy hauler', f: 98, g: 82, b: 45, gt: 2, bt: 1, a: '50' },
-	classa: { label: 'Class A motorhome', f: 90, g: 55, b: 45, gt: 1, bt: 1, a: '50' },
-	classb: { label: 'Class B campervan', f: 25, g: 20, b: 5, gt: 1, bt: 1, a: '30' },
-	classc: { label: 'Class C motorhome', f: 45, g: 35, b: 35, gt: 1, bt: 1, a: '30' },
+	elmonte_classc_small: { label: 'El Monte — Class C Small (C22)', kind: 'class-c', f: 31, g: 31, b: 24, gt: 1, bt: 1, a: '30' },
+	elmonte_classc_large: { label: 'El Monte — Class C Large (C28)', kind: 'class-c', f: 40, g: 31, b: 31, gt: 1, bt: 1, a: '30' },
+	elmonte_classc_family_sleeper: { label: 'El Monte — Class C Family Sleeper (FS31)', kind: 'class-c', f: 31, g: 30, b: 39, gt: 1, bt: 1, a: '30' },
+	elmonte_classa: { label: 'El Monte — Class A Family Sleeper (AF33)', kind: 'class-a', f: 50, g: 38, b: 38, gt: 1, bt: 1, a: '50' },
+	teardrop: { label: 'Teardrop / tiny trailer', kind: 'trailer', f: 21, g: 20, b: 0, gt: 1, bt: 0, a: '30' },
+	popup: { label: 'Pop-up / tent camper', kind: 'trailer', f: 20, g: 12, b: 0, gt: 1, bt: 0, a: '30' },
+	airstream: { label: 'Airstream (25–27 ft)', kind: 'trailer', f: 54, g: 37, b: 39, gt: 1, bt: 1, a: '30' },
+	fifthwheel: { label: 'Fifth wheel', kind: 'fifth-wheel', f: 66, g: 80, b: 45, gt: 2, bt: 1, a: '50' },
+	toyhauler: { label: 'Toy hauler', kind: 'fifth-wheel', f: 98, g: 82, b: 45, gt: 2, bt: 1, a: '50' },
+	classa: { label: 'Class A motorhome', kind: 'class-a', f: 90, g: 55, b: 45, gt: 1, bt: 1, a: '50' },
+	classb: { label: 'Class B campervan', kind: 'van', f: 25, g: 20, b: 5, gt: 1, bt: 1, a: '30' },
+	classc: { label: 'Class C motorhome', kind: 'class-c', f: 45, g: 35, b: 35, gt: 1, bt: 1, a: '30' },
 	custom: { label: 'Custom…' }
 };
 export const DEFAULT_PRESET = 'tt_mid';
+
+/** The planner's default water use and service settings (see SimInput). */
+export const DEFAULT_USE = {
+	flow: 1.6,
+	showW: 3,
+	showM: 2.5,
+	hand: 0.5,
+	dish: 1,
+	n1: 0.15,
+	n2: 0.8,
+	offload: 0,
+	pumpPct: 95,
+	refillLow: 10,
+	voucher: 75
+};
 
 /* Generic defaults — Burning Man 2027 event week (Aug 29 – Sep 6). */
 export const DEFAULT_GATES_ISO = '2027-08-29';
@@ -205,13 +224,57 @@ export interface Sim {
 	blackTrig: number;
 }
 
+export interface Pump {
+	gray: number; // tank levels when the pump-out happens
+	black: number;
+	by: 'gray' | 'black'; // the tank that reached its trigger
+}
+
+/**
+ * Add one day's waste to the tanks and pump the moment either one reaches its
+ * trigger. Waste comes in evenly over the day, so a pump empties both tanks
+ * part-way through it and the rest of the day's waste starts refilling them.
+ * Checking only at the end of the day would let a tank overflow before the
+ * truck came. A trigger of 0 (no tank) never fires. Returns the day's pumps.
+ */
+export function fillDay(
+	tank: { gray: number; black: number },
+	grayAdd: number,
+	blackAdd: number,
+	grayTrig: number,
+	blackTrig: number
+): Pump[] {
+	const pumps: Pump[] = [];
+	let g = grayAdd,
+		b = blackAdd;
+	// The cap only guards against a runaway loop on absurd inputs.
+	while (pumps.length < 24) {
+		// Fraction of the remaining waste after which each tank hits its trigger.
+		const fg = grayTrig > 0 && g > 0 ? (grayTrig - tank.gray) / g : Infinity;
+		const fb = blackTrig > 0 && b > 0 ? (blackTrig - tank.black) / b : Infinity;
+		const f = Math.max(0, Math.min(fg, fb));
+		if (f >= 1) break;
+		pumps.push({ gray: tank.gray + g * f, black: tank.black + b * f, by: fg <= fb ? 'gray' : 'black' });
+		tank.gray = 0;
+		tank.black = 0;
+		g *= 1 - f;
+		b *= 1 - f;
+	}
+	tank.gray += g;
+	tank.black += b;
+	return pumps;
+}
+
 /** Keep only people with a valid arrive < depart range. */
 export function validPeople(people: Person[]): Person[] {
 	return people.filter((p) => p.arr && p.dep && parseD(p.dep) > parseD(p.arr));
 }
 
 export function simulate(inp: SimInput): Sim | null {
-	const { freshCap, grayCap, blackCap, flow, hand, dish, n1, n2, offload, voucher } = inp;
+	const { freshCap, grayCap, blackCap, flow, hand, dish, n1, n2, voucher } = inp;
+	// A rig with no black tank has nowhere to flush, so every toilet trip goes
+	// to the porta-potties: no black waste, and no flush water from fresh.
+	const offload = blackCap > 0 ? inp.offload : 1;
 	const gd: Record<Gender, number> = { W: inp.showW, M: inp.showM };
 	const pumpPct = inp.pumpPct / 100;
 	const refillLow = inp.refillLow;
@@ -248,9 +311,8 @@ export function simulate(inp: SimInput): Sim | null {
 	const start = inp.includeBuild ? (arrMin < gates ? arrMin : gates) : gates;
 	const end = inp.includeStrike ? (depMax > close ? depMax : close) : close;
 
-	let fresh = freshCap,
-		gray = 0,
-		black = 0;
+	let fresh = freshCap;
+	const tank = { gray: 0, black: 0 };
 	let pumpN = 0,
 		refillN = 0,
 		nights = 0,
@@ -296,23 +358,18 @@ export function simulate(inp: SimInput): Sim | null {
 			events.push({ date: new Date(d), type: 'r', fresh, ph });
 		}
 		fresh = Math.max(0, fresh - need);
-		gray += gAdd;
-		black += bAdd;
-		const grayFull = grayCap > 0 && gray >= grayTrig,
-			blackFull = blackCap > 0 && black >= blackTrig;
-		if (grayFull || blackFull) {
-			if (grayFull) grayTrips++;
+		for (const pump of fillDay(tank, gAdd, bAdd, grayTrig, blackTrig)) {
+			if (pump.by === 'gray') grayTrips++;
 			else blackTrips++;
 			pumpN++;
 			phase[ph].pump++;
-			events.push({ date: new Date(d), type: 'p', gray, black, by: grayFull ? 'gray' : 'black', ph });
-			gray = 0;
-			black = 0;
+			events.push({ date: new Date(d), type: 'p', gray: pump.gray, black: pump.black, by: pump.by, ph });
 		}
-		series.push({ date: new Date(d), fresh, gray, black });
+		series.push({ date: new Date(d), fresh, gray: tank.gray, black: tank.black });
 	}
 
 	let finalDump = false;
+	const { gray, black } = tank;
 	if (gray > 0.15 * grayCap || black > 0.15 * blackCap) {
 		const lastDay = new Date(end.getTime() - 86400000);
 		const ph = phaseOf(lastDay);

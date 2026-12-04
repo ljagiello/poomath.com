@@ -5,7 +5,7 @@
  * person's mean, using a seeded PRNG so results are stable for fixed inputs
  * (no flicker on re-render).
  */
-import type { Sim } from './model';
+import { fillDay, type Sim } from './model';
 
 export function mulberry32(a: number): () => number {
 	return function () {
@@ -69,9 +69,8 @@ export function monteCarlo(sim: Sim, cv: number, trials: number, safeF: number):
 		counts: number[] = new Array(trials);
 	const cyc: Record<number, number[]> = {};
 	for (let t = 0; t < trials; t++) {
-		let gray = 0,
-			black = 0,
-			k = 0;
+		const tank = { gray: 0, black: 0 };
+		let k = 0;
 		for (let di = 0; di < nights; di++) {
 			let gA = 0,
 				bA = 0;
@@ -81,16 +80,12 @@ export function monteCarlo(sim: Sim, cv: number, trials: number, safeF: number):
 					bA += mcLn(rng, r.b, cv);
 				}
 			}
-			gray += gA;
-			black += bA;
-			if ((gC > 0 && gray >= gT) || (bC > 0 && black >= bT)) {
+			for (const _ of fillDay(tank, gA, bA, gT, bT)) {
 				k++;
 				(cyc[k] || (cyc[k] = [])).push(di);
-				gray = 0;
-				black = 0;
 			}
 		}
-		if (gray > 0.15 * gC || black > 0.15 * bC) {
+		if (tank.gray > 0.15 * gC || tank.black > 0.15 * bC) {
 			k++;
 			(cyc[k] || (cyc[k] = [])).push(nights - 1);
 		}
@@ -215,9 +210,8 @@ export function weatherRisk(sim: Sim, cv: number, trials: number, w: WeatherPres
 			const day = Math.floor(rng() * Math.max(1, nights));
 			if (rng() < w.mdur) blk[day] = true;
 		}
-		let gray = 0,
-			black = 0,
-			overflow = false,
+		const tank = { gray: 0, black: 0 };
+		let overflow = false,
 			mx = 0;
 		for (let di = 0; di < nights; di++) {
 			let gA = 0,
@@ -228,17 +222,16 @@ export function weatherRisk(sim: Sim, cv: number, trials: number, w: WeatherPres
 					bA += mcLn(rng, r.b, cv);
 				}
 			}
-			gray += gA;
-			black += bA;
 			if (!blk[di]) {
-				if (gray >= gT || black >= bT) {
-					gray = 0;
-					black = 0;
-				}
+				// Trucks run: pump whenever a tank reaches its trigger, as simulate() does.
+				fillDay(tank, gA, bA, gT, bT);
 			} else {
-				if ((gC > 0 && gray >= gC) || (bC > 0 && black >= bC)) overflow = true;
+				// Closure: no trucks, so the tanks only fill.
+				tank.gray += gA;
+				tank.black += bA;
+				if ((gC > 0 && tank.gray >= gC) || (bC > 0 && tank.black >= bC)) overflow = true;
 			}
-			if (gC > 0) mx = Math.max(mx, gray / gC);
+			if (gC > 0) mx = Math.max(mx, tank.gray / gC);
 		}
 		if (overflow) ovf++;
 		maxes[t] = mx;
