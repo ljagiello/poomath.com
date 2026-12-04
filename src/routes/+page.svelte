@@ -259,7 +259,12 @@
 		if (!sim) return null;
 		const s = sim;
 		const evs = s.events.slice().sort((a, b) => a.date.getTime() - b.date.getTime());
-		const pumpDates = evs.filter((e) => e.type === 'p').map((e) => fmt(e.date)).join(', ') || 'none needed';
+		// A small tank with a big crew can need more than one pump-out a day:
+		// list such a day once, as "Aug 29 ×2".
+		const pumpDays = new Map<string, number>();
+		for (const e of evs) if (e.type === 'p') pumpDays.set(fmt(e.date), (pumpDays.get(fmt(e.date)) ?? 0) + 1);
+		const pumpDates =
+			[...pumpDays].map(([day, n]) => (n > 1 ? `${day} ×${n}` : day)).join(', ') || 'none needed';
 		const refillDates = evs.filter((e) => e.type === 'r').map((e) => fmt(e.date)).join(', ') || 'none needed';
 		return { ev: s.phase.Event, pumpDates, refillDates, limiting: s.grayTrips >= s.blackTrips ? 'gray' : 'black' };
 	});
